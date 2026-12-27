@@ -1,0 +1,15 @@
+# Build results
+bin/
+obj/
+src/bin/
+src/obj/
+.vs/
+*.user
+*.suo
+
+# Local compiled & bundled runtime binaries (distributed via GitHub Releases)
+/GoodbyeDPI-SmartTray.exe
+/x86/
+/x86_64/
+/blacklist.txt
+*.zip

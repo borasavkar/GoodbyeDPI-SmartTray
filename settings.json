@@ -1,0 +1,9 @@
+{
+  "NormalArgs": "-5 --fake-gen 5 --fake-resend 2 --allow-no-sni",
+  "AggressiveArgs": "-9 --fake-gen 5 --fake-resend 2 --allow-no-sni",
+  "LastUsedMode": "Normal",
+  "OnAppLaunch": "LastUsed",
+  "SkipUacWithTaskScheduler": true,
+  "StartWithWindows": false,
+  "ShowNotifications": true
+}
