@@ -11,7 +11,7 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AssemblyName>GoodbyeDPI-SmartTray</AssemblyName>
     <RootNamespace>GoodbyeDPI.SmartTray</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <Product>GoodbyeDPI SmartTray</Product>
     <Company>Bora Şavkar</Company>
     <Authors>Bora Şavkar</Authors>
@@ -22,6 +22,7 @@
     <EmbeddedResource Include="..\ico\shield-blue.ico" LogicalName="GoodbyeDPI.SmartTray.Icons.shield-blue.ico" />
     <EmbeddedResource Include="..\ico\shield-red.ico" LogicalName="GoodbyeDPI.SmartTray.Icons.shield-red.ico" />
     <EmbeddedResource Include="..\ico\shield-gray.ico" LogicalName="GoodbyeDPI.SmartTray.Icons.shield-gray.ico" />
+    <EmbeddedResource Include="..\ico\shield-gray-light.ico" LogicalName="GoodbyeDPI.SmartTray.Icons.shield-gray-light.ico" />
   </ItemGroup>
 
 </Project>

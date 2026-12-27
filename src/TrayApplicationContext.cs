@@ -13,7 +13,8 @@ public sealed class TrayApplicationContext : ApplicationContext
 
     private readonly Icon _iconBlue;
     private readonly Icon _iconRed;
-    private readonly Icon _iconGray;
+    private readonly Icon _iconGrayForDarkTaskbar;
+    private readonly Icon _iconGrayForLightTaskbar;
 
     private readonly ContextMenuStrip _menu;
     private readonly ToolStripMenuItem _statusHeaderItem;
@@ -36,7 +37,8 @@ public sealed class TrayApplicationContext : ApplicationContext
 
         _iconBlue = LoadTrayIcon("shield-blue.ico", SystemIcons.Shield);
         _iconRed = LoadTrayIcon("shield-red.ico", SystemIcons.Warning);
-        _iconGray = LoadTrayIcon("shield-gray.ico", SystemIcons.Application);
+        _iconGrayForDarkTaskbar = LoadTrayIcon("shield-gray.ico", SystemIcons.Application);
+        _iconGrayForLightTaskbar = LoadTrayIcon("shield-gray-light.ico", _iconGrayForDarkTaskbar);
 
         _engine = new SmartCleanEngine();
         _engine.ProcessStoppedUnexpectedly += OnEngineUnexpectedStop;
@@ -117,13 +119,14 @@ public sealed class TrayApplicationContext : ApplicationContext
 
         _notifyIcon = new NotifyIcon
         {
-            Icon = _iconGray,
+            Icon = GetStoppedIcon(),
             Text = "GoodbyeDPI SmartTray - Kapalı",
             ContextMenuStrip = _menu,
             Visible = true
         };
         _notifyIcon.MouseDoubleClick += OnTrayIconDoubleClick;
 
+        SystemEvents.UserPreferenceChanged += OnUserPreferenceChanged;
         SystemEvents.SessionEnding += OnSessionEnding;
         Application.ApplicationExit += OnApplicationExit;
 
@@ -137,12 +140,16 @@ public sealed class TrayApplicationContext : ApplicationContext
     {
         _uiContext.Post(_ =>
         {
-            string activeLabel = _engine.CurrentMode switch
+            if (_engine.CurrentMode == DpiMode.Off)
             {
-                DpiMode.Normal => "Normal Mod (-5) aktif",
-                DpiMode.Aggressive => "Agresif Mod (-9) aktif",
-                _ => "Beklemede (Temiz)"
-            };
+                DpiMode preferred = _settings.LastUsedMode == DpiMode.Off ? DpiMode.Normal : _settings.LastUsedMode;
+                ActivateMode(preferred);
+                return;
+            }
+
+            string activeLabel = _engine.CurrentMode == DpiMode.Aggressive
+                ? "Agresif Mod (-9) aktif"
+                : "Normal Mod (-5) aktif";
             ShowToast("GoodbyeDPI SmartTray Çalışıyor", $"Sistem tepsisinde açık ({activeLabel}).", ToolTipIcon.Info, force: true);
         }, null);
     }
@@ -379,7 +386,7 @@ public sealed class TrayApplicationContext : ApplicationContext
                 break;
 
             default:
-                _notifyIcon.Icon = _iconGray;
+                _notifyIcon.Icon = GetStoppedIcon();
                 _notifyIcon.Text = "GoodbyeDPI SmartTray - Kapalı (Sürücü Temiz)";
                 _statusHeaderItem.Text = "● Durum: Kapalı (Sürücü Temiz)";
                 _statusHeaderItem.ForeColor = Color.FromArgb(165, 178, 196);
@@ -411,6 +418,29 @@ public sealed class TrayApplicationContext : ApplicationContext
         catch { }
     }
 
+    private void OnUserPreferenceChanged(object sender, UserPreferenceChangedEventArgs e)
+    {
+        if (_engine.CurrentMode == DpiMode.Off)
+        {
+            _notifyIcon.Icon = GetStoppedIcon();
+        }
+    }
+
+    private Icon GetStoppedIcon()
+    {
+        try
+        {
+            using var key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize", writable: false);
+            if (key?.GetValue("SystemUsesLightTheme") is int light && light == 1)
+            {
+                return _iconGrayForLightTaskbar;
+            }
+        }
+        catch { }
+
+        return _iconGrayForDarkTaskbar;
+    }
+
     private void OnSessionEnding(object sender, SessionEndingEventArgs e)
     {
         _engine.Dispose();
@@ -429,6 +459,7 @@ public sealed class TrayApplicationContext : ApplicationContext
 
     private void CleanupTrayResources()
     {
+        SystemEvents.UserPreferenceChanged -= OnUserPreferenceChanged;
         SystemEvents.SessionEnding -= OnSessionEnding;
         Application.ApplicationExit -= OnApplicationExit;
 

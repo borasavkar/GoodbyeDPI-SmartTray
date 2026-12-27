@@ -16,7 +16,7 @@
 - **Sistem Tepsisi (System Tray) Kontrolü:** Görev çubuğunda açık CMD penceresi tutmaz; saatin yanında durum renkli kalkan ikonuyla çalışır:
   - **Mavi Kalkan:** `Normal Mod (-5)` aktif
   - **Kırmızı Kalkan:** `Agresif Mod (-9)` aktif
-  - **Gri Kalkan:** Kapalı (`WinDivert` sürücüsü kaldırılmış ve DNS önbelleği temiz)
+  - **Gümüş / Duraklatma (`||`) Kalkanı:** Kapalı (`WinDivert` sürücüsü kaldırılmış ve DNS önbelleği temiz; koyu ve açık Windows görev çubuğu temasına göre kontrastı otomatik ayarlar)
 - **Çift Tıkla Hızlı Aç / Kapat:** Tepsi ikonuna sol çift tıklayarak son kullandığınız modu anında başlatabilir veya tek çift tıkla `SmartClean` yapıp durdurabilirsiniz.
 - **Onay Penceresiz (Görev Zamanlayıcı) Başlatma:** İlk çalıştırmada bir kez Yönetici izni onaylandığında Windows Görev Zamanlayıcı kaydını otomatik oluşturur; sonraki açılışlarda UAC penceresi çıkmadan doğrudan başlar. Klasör taşınırsa yolu kendiliğinden günceller.
 - **Tam Otomatik SmartClean Koruması:** Uygulamadan çıkarken, Windows kapatılırken veya alt süreç beklenmedik şekilde sonlandığında çalışan `goodbyedpi.exe` sürecini kapatır, `WinDivert` / `WinDivert1.4` sürücü kaydını siler ve DNS önbelleğini (`ipconfig /flushdns`) temizler. Windows Job Object koruması sayesinde uygulama aniden kapansa bile arka planda sahipsiz süreç kalmaz.
